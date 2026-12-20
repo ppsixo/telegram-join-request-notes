@@ -1,0 +1,224 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		AE1400000000000000000064 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			name = "InviteSheet.swift";
+			path = "InviteSheet.swift";
+			sourceTree = "<group>";
+		};
+		AE14000000000000000000C8 = {
+			isa = PBXBuildFile;
+			fileRef = AE1400000000000000000064;
+		};
+		AE1400000000000000000065 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			name = "JoinNotesApp.swift";
+			path = "JoinNotesApp.swift";
+			sourceTree = "<group>";
+		};
+		AE14000000000000000000C9 = {
+			isa = PBXBuildFile;
+			fileRef = AE1400000000000000000065;
+		};
+		AE1400000000000000000066 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			name = "MemberRequests.swift";
+			path = "MemberRequests.swift";
+			sourceTree = "<group>";
+		};
+		AE14000000000000000000CA = {
+			isa = PBXBuildFile;
+			fileRef = AE1400000000000000000066;
+		};
+		AE1400000000000000000067 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			name = "Request.swift";
+			path = "Request.swift";
+			sourceTree = "<group>";
+		};
+		AE14000000000000000000CB = {
+			isa = PBXBuildFile;
+			fileRef = AE1400000000000000000067;
+		};
+		AE1400000000000000000002 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "JoinNotes.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		AE1400000000000000000003 = {
+			isa = PBXGroup;
+			children = (AE1400000000000000000064, AE1400000000000000000065, AE1400000000000000000066, AE1400000000000000000067);
+			path = JoinNotes;
+			sourceTree = "<group>";
+		};
+		AE1400000000000000000004 = {
+			isa = PBXGroup;
+			children = (AE1400000000000000000002);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AE1400000000000000000005 = {
+			isa = PBXGroup;
+			children = (AE1400000000000000000003, AE1400000000000000000004);
+			sourceTree = "<group>";
+		};
+		AE1400000000000000000006 = {
+			isa = PBXSourcesBuildPhase;
+			files = (AE14000000000000000000C8, AE14000000000000000000C9, AE14000000000000000000CA, AE14000000000000000000CB);
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE1400000000000000000007 = {
+			isa = PBXResourcesBuildPhase;
+			files = ();
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE1400000000000000000008 = {
+			isa = PBXFrameworksBuildPhase;
+			files = ();
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE140000000000000000000A = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = "26.0";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				SWIFT_VERSION = "5.0";
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+			};
+		};
+		AE140000000000000000000B = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = "26.0";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				SWIFT_VERSION = "5.0";
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+		};
+		AE140000000000000000000C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AE140000000000000000000A, AE140000000000000000000B);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AE1400000000000000000014 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "design.dervit.JoinNotes";
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_STYLE = Automatic;
+				SWIFT_VERSION = "5.0";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Join Notes";
+				INFOPLIST_KEY_CADisableMinimumFrameDurationOnPhone = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = "1.0";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTS_MACCATALYST = NO;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+			};
+		};
+		AE1400000000000000000015 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "design.dervit.JoinNotes";
+				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_STYLE = Automatic;
+				SWIFT_VERSION = "5.0";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Join Notes";
+				INFOPLIST_KEY_CADisableMinimumFrameDurationOnPhone = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = "1.0";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTS_MACCATALYST = NO;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+			};
+		};
+		AE1400000000000000000016 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AE1400000000000000000014, AE1400000000000000000015);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AE140000000000000000001E = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE1400000000000000000016;
+			buildPhases = (AE1400000000000000000006, AE1400000000000000000008, AE1400000000000000000007);
+			buildRules = ();
+			dependencies = ();
+			name = JoinNotes;
+			productName = JoinNotes;
+			productReference = AE1400000000000000000002;
+			productType = "com.apple.product-type.application";
+		};
+		AE1400000000000000000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					AE140000000000000000001E = {
+						CreatedOnToolsVersion = "26.0";
+					};
+				};
+			};
+			buildConfigurationList = AE140000000000000000000C;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = AE1400000000000000000005;
+			productRefGroup = AE1400000000000000000004;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AE140000000000000000001E);
+		};
+	};
+	rootObject = AE1400000000000000000001;
+}

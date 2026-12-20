@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Join Request Notes · @dervit</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#655ca5"/><stop offset=".38" stop-color="#f69d7d"/>
+        <stop offset=".64" stop-color="#ffd59b"/><stop offset="1" stop-color="#ec7c57"/>
+      </linearGradient>
+      <symbol id="sunset" viewBox="0 0 100 100">
+        <path fill="url(#sky)" d="M0 0h100v100H0z"/>
+        <circle cx="61" cy="45" r="15" fill="#ffffdd"/>
+        <path fill="#ad6173" d="M0 38q18 5 35 20L65 64H0Z"/>
+        <path fill="#644768" d="M105 34Q82 42 79 48Q71 56 48 61H105Z"/>
+        <path fill="#fcb676" d="M0 60H100V100H0Z"/>
+        <path d="M43 62h33m-23 4h16m-24 5h24m-20 6h12" stroke="#fffcd9" stroke-width="2.5" stroke-linecap="round"/>
+        <path fill="#383557" d="M0 43Q14 46 27 62L10 69 37 74Q57 81 70 100H0Z"/>
+        <path fill="#493552" d="M100 58Q90 62 81 72L102 70M100 76Q72 81 61 100H100Z"/>
+        <path d="m23 29q4-1 7 3q2-4 6-4m3-8q3-1 6 2q2-3 5-3" stroke="#483149" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m15.5 3-9 9 9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="pencil" viewBox="0 0 24 24">
+        <path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M20 2l2 2-11 11-3 1 1-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <pattern id="wallpaper" width="145" height="164" patternUnits="userSpaceOnUse" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <g transform="translate(24 9) rotate(15)">
+          <path d="M3 5H9L12 1H22L25 5H31Q34 5 34 8V24Q34 27 31 27H3Q0 27 0 24V8Q0 5 3 5Z"/>
+          <circle cx="17" cy="16" r="7"/><path d="M28 10h1"/>
+        </g>
+        <path d="m83 38 5 9 8-2-4 8 6 7-10-1-5 8-2-10-8-4 8-4zM56 136l8-21 17-11-8 26-9-5-8 11 2-14 23-18"/>
+        <g transform="translate(98 108) rotate(-17)">
+          <rect width="29" height="33" rx="3"/><circle cx="19" cy="7" r="2.6"/>
+          <path d="m1 19 6-10 9 11 5-5 7 8M1 26h27"/>
+        </g>
+        <path d="M14 66v13M8 73h12m77-59v12m-5-6h10M15 139q4-14 11-4 7-10 12 0 2 6-12 15-11-6-11-11z"/>
+        <circle cx="45" cy="80" r="8"/><circle cx="133" cy="51" r="4"/>
+        <path d="m45 67v-3m0 29v3m13-16h3m-29 0h-3m6-10-2-2m22 22 2 2m-22-2-2 2m22-22 2-2m38 78 4 5 9-10"/>
+      </pattern>
+    </defs>
+  </svg>
+  <div id="device">
+    <main aria-label="Private channel request demo">
+      <div id="status" aria-hidden="true">
+        <strong>9:41</strong><i></i>
+        <svg width="73" height="16" viewBox="0 0 73 16">
+          <path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M2 12v-2m5.4 2V8m5.4 4V5m5.4 7V2"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" d="M27 5q8-7 16 0M30.5 8.5q4.5-4 9 0M34 12q1-1 2 0"/>
+          <rect x="49" y="1.5" width="22" height="13" rx="4" fill="none" stroke="#0008"/>
+          <rect x="51" y="3.5" width="18" height="9" rx="2.3"/><path d="M72 6q3 2 0 4Z"/>
+        </svg>
+      </div>
+      <section id="chat" aria-label="Chat with Lisa">
+        <svg class="pattern" width="402" height="874" aria-hidden="true"><rect width="100%" height="100%" fill="url(#wallpaper)"/></svg>
+        <div class="chat-bar">
+          <div class="circle"><svg width="24" height="24" aria-hidden="true"><use href="#chevron"/></svg></div>
+          <div class="name">Lisa<span>online</span></div>
+          <div class="avatar lisa" aria-hidden="true">L</div>
+        </div>
+        <div class="conversation">
+          <span class="date">Today</span>
+          <div>How did the film turn out? <time>9:36</time></div>
+          <div class="mine">Just got the prints back! <time>9:38</time></div>
+          <div>The timing is perfect! <time>9:40</time></div>
+          <div class="invite-preview">Come on our next photo walk!
+            <div class="preview">
+              <strong>Telegram</strong>Golden Hour<br>Private Channel<br>248 subscribers
+              <svg class="landscape" aria-hidden="true"><use href="#sunset"/></svg>
+            </div>
+            <time>9:41</time>
+            <button type="button" id="open" disabled>View Channel</button>
+          </div>
+        </div>
+        <div id="dimmer"></div>
+        <form id="panel" aria-label="Golden Hour, a private channel with 248 subscribers">
+          <div id="head">
+            <svg class="landscape" aria-hidden="true"><use href="#sunset"/></svg>
+            <h1>Golden Hour</h1>
+            <p id="sub">248 subscribers</p>
+            <p id="desc">Film photography and weekend walks.</p>
+          </div>
+          <button type="button" aria-label="Close invite" id="close">
+            <svg width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#7772"/><path d="m10.5 10.5 9 9m-9 0 9-9" stroke="#84878b" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+          <div id="action">
+            <button type="button" id="add" class="glass">
+              <svg width="21" height="21" aria-hidden="true"><use href="#pencil"/></svg>
+              Add a Note <small>Optional</small><i></i>
+            </button>
+            <div id="editor">
+              <label for="reason">
+                <svg width="17" height="17" aria-hidden="true"><use href="#pencil"/></svg>
+                Note to Admins <output id="count" for="reason">0/120</output>
+              </label>
+              <textarea id="reason" placeholder="Why would you like to join?" dir="auto" rows="2" autocomplete="off"></textarea>
+            </div>
+          </div>
+          <div id="cta">
+            <button class="primary glass" id="send" type="submit"><span>Request to Join Channel</span><i></i></button>
+            <p>Only channel admins can see your note.<span class="detail">They’ll review your request to join.</span></p>
+          </div>
+        </form>
+        <div id="keyboard" aria-hidden="true"></div>
+        <div id="pending" class="toast" role="status" hidden><span class="clock" aria-hidden="true"></span><div><b>Request Sent</b><br>Waiting for admin approval.</div></div>
+      </section>
+      <section id="admin" hidden aria-label="Golden Hour member requests">
+        <button class="back circle" aria-label="Return to invite"><svg width="24" height="24" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <h2>Member Requests</h2>
+        <button id="filter" class="circle" aria-label="Search join requests">
+          <svg width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></g></svg>
+        </button>
+        <input id="search" type="search" aria-label="Search Join Requests" placeholder="Search Join Requests" hidden>
+        <div id="noMatch" hidden>No results</div>
+        <svg id="queue" class="sticker" viewBox="0 0 128 128" aria-hidden="true">
+          <rect x="28" y="11" width="82" height="93" rx="19" fill="#b5deff" transform="rotate(10 69 57)"/>
+          <g transform="rotate(-7 60 60)">
+            <rect x="14" y="19" width="89" height="92" rx="19" fill="white" stroke="#d7e3ef" stroke-width="1.5"/>
+            <circle cx="59" cy="51" r="20" fill="#198bff"/><circle cx="59" cy="46" r="7" fill="white"/>
+            <path d="M46 63q2-15 13-7q11-8 13 7q-13 12-26 0" fill="#fff"/>
+            <path d="M36 82h46M44 93h30" fill="none" stroke="#b7c8db" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g class="badge">
+            <circle cx="94" cy="92" r="25" fill="#1b96ff" stroke="white" stroke-width="4"/>
+            <path d="M94 81v22m-11-11h22" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <p class="caption">Review requests to join Golden Hour.</p>
+        <div id="group-label">1 requested to join</div>
+        <article id="card">
+          <div class="avatar" aria-hidden="true">D</div>
+          <header>dervit <time>just now</time></header>
+          <div id="quote"><b>Note</b><p id="message" dir="auto"></p></div>
+          <div class="actions">
+            <button id="accept" class="primary glass">Add to Channel<i></i></button>
+            <button id="dismiss">Dismiss</button>
+          </div>
+        </article>
+      </section>
+      <section id="empty" aria-label="No member requests" hidden>
+        <button class="back circle" aria-label="Return to invite"><svg width="24" height="24" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <h2>Member Requests</h2>
+        <svg id="done" class="sticker" viewBox="0 0 128 128" aria-hidden="true">
+          <circle cx="64" cy="64" r="52" fill="#e1efff"/>
+          <circle cx="64" cy="64" r="42" fill="#138cff"/>
+          <path class="check" d="m44 65 14 14 28-31" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="tray" d="m42 66 8-16h28l8 16v13H42Zm0 0h14q8 11 16 0h14" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <h3>No Member Requests</h3>
+        <p class="caption">You have no pending requests<br>to join the channel.</p>
+        <button id="again">Try Again</button>
+        <div id="accepted" class="toast" role="status"><span class="avatar" aria-hidden="true">D</span>dervit was added to the channel.</div>
+        <div id="result" class="toast" role="status" hidden>Request dismissed</div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
