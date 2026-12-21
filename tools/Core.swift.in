@@ -1,0 +1,294 @@
+// Only the selected lines from the pinned checkout are inserted by compile.py.
+// This host adapts UIKit's image/transition APIs to QuartzCore for offline output.
+import AppKit
+import QuartzCore
+import ImageIO
+
+public typealias UIColor = NSColor
+let scaleFactor: CGFloat = 3
+let UIScreenPixel = 1 / scaleFactor
+extension NSColor {
+    convenience init(rgb:Int, alpha:CGFloat) {
+        self.init(srgbRed:CGFloat(rgb >> 16)/255, green:CGFloat(rgb>>8 & 255)/255, blue:CGFloat(rgb & 255)/255,alpha:alpha)
+    }
+    convenience init(rgb: Int) {
+        self.init(srgbRed: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255, blue: CGFloat(rgb & 255) / 255, alpha: 1)
+    }
+    var alpha: CGFloat { return alphaComponent }
+    func withMultipliedAlpha(_ a: CGFloat) -> NSColor { return withAlphaComponent(alpha * a) }
+    var lightness: CGFloat {
+        let c = usingColorSpace(.sRGB)!
+        let red=c.redComponent, green=c.greenComponent, blue=c.blueComponent
+@@UIKitUtils:173-173@@
+    }
+    func mixedWith(_ c: NSColor, alpha: CGFloat) -> NSColor { return blended(withFraction: alpha, of: c)! }
+}
+public class UIImage {
+    let cg: CGImage
+    var xCap: Int = 0
+    init(_ cg: CGImage) { self.cg = cg }
+    func stretchableImage(withLeftCapWidth l: Int, topCapHeight t: Int) -> UIImage {
+        xCap = l
+        return self
+    }
+    func draw(_ c: CGContext, _ rect: CGRect) {
+        // Horizontal center stretch. All source heights already match the destination.
+        let margin = CGFloat(xCap)
+        let srcWidth = CGFloat(cg.width)/scaleFactor
+        let mid = UIScreenPixel
+        precondition(rect.height * scaleFactor == CGFloat(cg.height))
+        c.saveGState()
+        c.translateBy(x: rect.minX, y: rect.maxY)
+        c.scaleBy(x: 1, y: -1)
+        c.interpolationQuality = .none
+        if xCap == 0 || rect.width == srcWidth {
+            c.draw(cg, in: CGRect(origin:.zero, size:rect.size))
+        } else {
+            for (sx,sw,dx,dw) in [(0,margin,0,margin),(margin,mid,margin,rect.width-2*margin),(srcWidth-margin, margin,rect.width-margin,margin)] as [(CGFloat,CGFloat,CGFloat,CGFloat)] {
+                let piece = cg.cropping(to:CGRect(x: sx*scaleFactor,y:0,width:sw*scaleFactor,height:CGFloat(cg.height)))!
+                c.draw(piece,in:CGRect(x:dx,y:0,width:dw,height:rect.height))
+            }
+        }
+        c.restoreGState()
+    }
+    func save(_ name:String) {
+        let url = URL(fileURLWithPath:name+".png")
+        let writer = CGImageDestinationCreateWithURL(url as CFURL,"public.png" as CFString,1,nil)!
+        CGImageDestinationAddImage(writer,cg,nil)
+        precondition(CGImageDestinationFinalize(writer))
+        print(name,cg.width,cg.height)
+    }
+}
+final class DrawingContext {
+    let context:CGContext
+    let size:CGSize
+    init?(size:CGSize,scale:CGFloat,opaque:Bool,clear:Bool) {
+        self.size=size
+        let f = scale == 0 ? scaleFactor : scale
+        context=CGContext(data:nil,width:Int(size.width*f),height:Int(size.height*f),bitsPerComponent:8,bytesPerRow:0,space:CGColorSpace(name:CGColorSpace.sRGB)!,bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.scaleBy(x:f,y:f)
+    }
+@@GenerateImage:601-617@@
+    func generateImage() -> UIImage { return UIImage(context.makeImage()!) }
+}
+@@GenerateImage:102-126@@
+@@ButtonComponent:1056-1158@@
+struct GlassBackgroundView {
+@@GlassBackgroundComponent:1318-1345@@
+}
+class UIView {
+    let layer = CALayer()
+    var isUserInteractionEnabled = false
+    var clipsToBounds: Bool { get { layer.masksToBounds } set { layer.masksToBounds = newValue } }
+    var bounds: CGRect { return layer.bounds }
+    weak var superview: UIView?
+    var alpha: CGFloat { get { CGFloat(layer.opacity) } set { layer.opacity=Float(newValue) } }
+    var backgroundColor: NSColor? { didSet { layer.backgroundColor = backgroundColor?.cgColor } }
+    var cornerRadius: CGFloat { get { layer.cornerRadius } set { layer.cornerRadius=newValue } }
+    func insertSubview(_ child:UIView, at:Int) { child.superview=self; layer.insertSublayer(child.layer,at:UInt32(at)) }
+    func insertSubview(_ child:UIView, aboveSubview:UIView) { child.superview=self;layer.insertSublayer(child.layer,above:aboveSubview.layer) }
+    func insertSubview(_ child:UIView, belowSubview:UIView) { child.superview=self;layer.insertSublayer(child.layer,below:belowSubview.layer) }
+    func sendSubviewToBack(_ child:UIView) {insertSubview(child,at:0)}
+    func bringSubviewToFront(_ child:UIView) {layer.addSublayer(child.layer)}
+}
+class UIImageView: UIView { var image: UIImage? }
+class ASImageNode: UIImageView { var displaysAsynchronously=false }
+struct ComponentTransition {
+    static let immediate = ComponentTransition()
+    func setFrame(view:UIView,frame:CGRect){view.layer.frame=frame}
+    func updateFrame(node:UIView,frame:CGRect){setFrame(view:node,frame:frame)}
+    func setAlpha(view:UIView,alpha:CGFloat){view.alpha=alpha}
+    func setCornerRadius(layer:CALayer,cornerRadius:CGFloat){layer.cornerRadius=cornerRadius}
+    func setBackgroundColor(view:UIView,color:NSColor){view.backgroundColor=color}
+}
+typealias ContainedViewLayoutTransition = ComponentTransition
+struct PresentationThemeFillStrokeForeground { let fillColor,strokeColor,foregroundColor:UIColor }
+struct ListColors {
+    var itemCheckColors:PresentationThemeFillStrokeForeground
+    let plainBackgroundColor=UIColor.white, itemDisabledTextColor=UIColor.lightGray
+}
+@@DefaultDayPresentationTheme:56-56@@
+public struct PresentationTheme {
+    let list=ListColors(
+@@DefaultDayPresentationTheme:505-508@@
+    ))
+}
+struct ButtonComponent {
+@@ButtonComponent:345-406@@
+    let background: Background
+    var isEnabled=true,displaysProgress=false
+}
+class Recognizer { var isEnabled=false; var highlightContainerView:UIView?; var pressedScale:CGFloat? }
+private final class Invite: UIView {
+    let theme=PresentationTheme()
+    var glassShadowView:UIImageView?,glassShadowCornerRadius:CGFloat?
+    var glassHighlightContainerView:UIView?
+    let glassHighlightRecognizer=Recognizer()
+    let containerView=UIView(),button=UIView()
+    var chromeView:UIImageView?,chromeTintView:UIImageView?,chromeImageKey:ButtonRimImageKey?
+    var shimmeringView:UIView?,gradientBackgroundView:UIView?
+@@ButtonComponent:635-679@@
+    func mount(width:CGFloat) {
+        let component=ButtonComponent(
+@@JoinLinkPreviewPeerContentNode:231-235@@
+        ))
+        let availableSize=CGSize(width:width,height:52)
+        let size=availableSize
+        let transition=ComponentTransition.immediate
+        let contentContainerView=self.containerView
+        self.insertSubview(containerView,at:0)
+        self.insertSubview(button,at:1)
+        self.containerView.clipsToBounds=true
+        self.layer.frame=CGRect(origin:.zero,size:size)
+        self.containerView.layer.frame=self.bounds
+@@ButtonComponent:582-582@@
+@@ButtonComponent:781-784@@
+@@ButtonComponent:838-838@@
+@@ButtonComponent:840-840@@
+@@ButtonComponent:845-846@@
+        }
+@@ButtonComponent:939-980@@
+        }
+    }
+    func export(){
+        let shadow=glassShadowView!
+        generateImage(shadow.bounds.size,rotatedContext:{ _,ctx in
+            shadow.image!.draw(ctx,shadow.bounds)
+        })!.save("shadow")
+        let root=containerView.layer
+        let stroke=root.borderWidth
+        let border=root.borderColor!
+        root.borderWidth=0
+        let img=generateImage(bounds.size,rotatedContext:{size,ctx in
+            root.render(in:ctx)
+            ctx.saveGState()
+            ctx.addPath(CGPath(roundedRect:self.bounds,cornerWidth:root.cornerRadius,cornerHeight:root.cornerRadius,transform:nil))
+            ctx.clip()
+            for view in [self.chromeView!,self.chromeTintView!] {
+                ctx.setAlpha(view.alpha)
+                ctx.setBlendMode(view.layer.compositingFilter == nil ? .normal : .overlay)
+                view.image!.draw(ctx,view.bounds)
+            }
+            ctx.restoreGState()
+            root.backgroundColor=nil
+            root.borderColor=border
+            root.borderWidth=stroke
+            root.render(in:ctx)
+        })!
+        img.save("request")
+    }
+}
+@@SolidRoundedButtonNode:23-65@@
+@@SolidRoundedButtonTheme:6-10@@
+private final class SolidRoundedButtonNode {
+    var theme:SolidRoundedButtonTheme
+    let glass:Bool,glassInset:Bool,font:SolidRoundedButtonFont,fontSize:CGFloat,buttonHeight:CGFloat,buttonCornerRadius:CGFloat,isShimmering:Bool
+    let buttonBackgroundNode:ASImageNode
+    var title:String?
+@@SolidRoundedButtonNode:350-365@@
+@@SolidRoundedButtonNode:381-381@@
+    }
+    func updateTheme(_ theme:SolidRoundedButtonTheme) {
+        self.theme=theme
+        precondition(theme.backgroundColors.isEmpty && !glass)
+@@SolidRoundedButtonNode:662-662@@
+    }
+    func updateLayout(width: CGFloat,transition:ContainedViewLayoutTransition)->CGFloat {
+@@SolidRoundedButtonNode:703-705@@
+        return buttonSize.height
+    }
+    func save() {
+        let layer=buttonBackgroundNode.layer
+        generateImage(layer.bounds.size,rotatedContext:{_,ctx in layer.render(in:ctx)})!.save("approve")
+        let strongSelf=self
+@@SolidRoundedButtonNode:412-413@@
+        print("solid pressed opacity",buttonBackgroundNode.alpha)
+    }
+}
+private final class Row {
+    let addButton:SolidRoundedButtonNode
+    init(){
+@@ItemListInviteRequestItem:215-215@@
+        let strongSelf=self, item=(presentationData:(theme:PresentationTheme(),enabled:true),enabled:true)
+@@ItemListInviteRequestItem:749-749@@
+        let measureAddLayout=CGRect(x:0,y:0,width:108,height:18)
+@@ItemListInviteRequestItem:753-754@@
+        precondition(addHeight==32)
+        addButton.save()
+    }
+}
+@@ActivityIndicator:6-16@@
+// For the standalone iOS app, export the template image by itself.
+// For the browser, composite it over Telegram's captured light panel.
+public typealias UIEdgeInsets = NSEdgeInsets
+@@StaticGlassBackground:12-77@@
+@@StaticGlassBackground:182-212@@
+private func exportClose() throws {
+    let url = URL(fileURLWithPath: "headercross_30.pdf")
+    let document = CGPDFDocument(url as CFURL)!
+    let page = document.page(at: 1)!
+    let bounds = page.getBoxRect(.mediaBox)
+    let icon = generateImage(CGSize(width: 30, height: 30), contextGenerator: { size, ctx in
+        let ratio = size.width / max(bounds.width, bounds.height)
+        ctx.translateBy(x: size.width / 2, y: size.height / 2)
+        ctx.scaleBy(x: ratio, y: ratio)
+        ctx.translateBy(x: -bounds.midX, y: -bounds.midY)
+        ctx.drawPDFPage(page)
+        ctx.setBlendMode(.sourceIn)
+        ctx.setFillColor(NSColor.black.cgColor)
+        ctx.fill(bounds)
+    })!
+    icon.save("close")
+    let choice = staticGlassAssetChoice(size: CGSize(width: 44, height: 44), cornerRadius: 22)
+    let path = "static-glass-\(choice.shape.rawValue)-light.bin"
+    let bytes = try Data(contentsOf: URL(fileURLWithPath: path))
+    let asset = StaticGlassAssetData(data: bytes)!
+    let s = choice.scale / CGFloat(asset.scale)
+    let glass = CGImage(
+        width: asset.width, height: asset.height, bitsPerComponent: 8, bitsPerPixel: 32,
+        bytesPerRow: asset.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+        bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+        provider: CGDataProvider(data: asset.pixels as CFData)!, decode: nil,
+        shouldInterpolate: true, intent: .defaultIntent
+    )!
+    generateImage(CGSize(width: 92, height: 92), rotatedContext: { _, ctx in
+        let frame = CGRect(x: 24 - asset.frame.minX * s, y: 24 - asset.frame.minY * s,
+                           width: CGFloat(asset.width) * s, height: CGFloat(asset.height) * s)
+        ctx.saveGState()
+        ctx.translateBy(x: frame.minX, y: frame.maxY)
+        ctx.scaleBy(x: 1, y: -1)
+        ctx.draw(glass, in: CGRect(origin: .zero, size: frame.size))
+        ctx.restoreGState()
+        icon.draw(ctx, CGRect(x: 31, y: 31, width: 30, height: 30))
+    })!.save("glassclose")
+}
+
+
+@@Spring:17-67@@
+@@TouchEffect:103-173@@
+    var parameters = Parameters()
+@@TouchEffect:192-254@@
+    func export(pressedScale:CGFloat?) {
+        self.parameters.pressedScale = pressedScale
+        let box=UIView()
+        box.layer.bounds=CGRect(x:0,y:0,width:370,height:52)
+        let state=State(isTracking:true,stretchVector:.zero,touchLocation:nil)
+        let transform=currentTransform(for:state,view:box)
+        let s=parameters.liftOn,r=parameters.liftOff
+        let layer=radialHighlightLayer
+        layer.bounds=CGRect(x:0,y:0,width:300,height:300)
+        layer.opacity=1
+        generateImage(layer.bounds.size,rotatedContext:{ _,ctx in layer.render(in:ctx) })!.save("light")
+        print("request pressed scale",transform.m11,"lift",s,"release",r)
+    }
+}
+CATransaction.begin()
+CATransaction.setDisableActions(true)
+private let request=Invite()
+request.mount(width:370)
+request.export()
+try exportClose()
+generateIndefiniteActivityIndicatorImage(color:request.theme.list.itemCheckColors.foregroundColor)!.save("progress")
+TouchEffect().export(pressedScale:request.glassHighlightRecognizer.pressedScale)
+_ = Row()
+CATransaction.commit()

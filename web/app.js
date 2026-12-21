@@ -66,6 +66,7 @@ function resolve(accepted){
  reason.value='';el('message').textContent='';el('search').value=''
  el('empty').classList.toggle('dismissed',!accepted)
  el('accepted').hidden=!accepted;el('result').hidden=accepted;page("empty")
+ if(accepted)timers.push(setTimeout(()=>{el('accepted').hidden=true},3000))
 }
 el('accept').onclick=()=>resolve(true)
 el('dismiss').onclick=()=>resolve(false)
@@ -79,40 +80,88 @@ el('filter').onclick=()=>{const s=el('search');s.hidden=!s.hidden;s.value='';fin
 el('search').oninput=find
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!el('search').hidden){el("filter").click()}else if(reason===document.activeElement){reason.blur();if(!reason.value)edit(false)}else reset()}})
 // The specular highlight follows the pointer while the button resists the drag.
-for(const button of document.querySelectorAll('.glass')){
- const glint=button.querySelector('i');let start,rect
- const follow=e=>{
-  if(start!==e.pointerId)return
-  let x=(e.clientX-rect.x)/factor,y=(e.clientY-rect.y)/factor
-  const dx=x-rect.width/factor/2,dy=y-rect.height/factor/2
-  glint.style.transform='translate3d('+x+'px,'+y+'px,0)'
-  button.style.setProperty('--x',Math.tanh(dx/90)*2.8+'px')
-  button.style.setProperty('--y',Math.tanh(dy/55)*3.2+'px')
+// The invite follows GlassBackgroundComponent/TouchEffect.swift at 4334a02.
+// Evaluate the two damped springs at elapsed time so speed is frame independent.
+function connectGlassButton(button,pressedScale) {
+ const light=button.querySelector('i')
+ const identity=[1,1,0,0]
+ let pose=identity, animation, press
+ function apply(next) {
+  pose=next
+  const [sx,sy,tx,ty]=pose
+  button.style.transform=pose===identity?'':`translate3d(${tx}px,${ty}px,0) scale(${sx},${sy})`
  }
- button.onpointerdown=e=>{
-  if(!e.isPrimary)return
-  start=e.pointerId;rect=button.getBoundingClientRect()
-  button.style.setProperty('--s',1+Math.min(.086,20*factor/rect.width))
-  button.classList.add('down');follow(e)
+ function spring(to) {
+  cancelAnimationFrame(animation)
+  if (reduced.matches) return apply(identity)
+  const [mass,stiffness,damping]=to===identity?[2,460,21.8]:[1.36,568,39.7]
+  const decay=damping/(2*mass), frequency=Math.sqrt(stiffness/mass-decay**2)
+  const start=performance.now(), from=pose
+  function tick(now) {
+   const t=Math.max(0,now-start)/1000
+   const amplitude=Math.exp(-decay*t)
+   if (amplitude<.0005) return apply(to)
+   const offset=amplitude*(Math.cos(frequency*t)+decay/frequency*Math.sin(frequency*t))
+   apply(to.map((target,i)=>target+(from[i]-target)*offset))
+   animation=requestAnimationFrame(tick)
+  }
+  animation=requestAnimationFrame(tick)
  }
- button.onpointermove=follow
- button.onpointerup=button.onpointerleave=button.onpointercancel=()=>{start=null;button.classList.remove('down')}
+ function update(e) {
+  if (!press || press.id!==e.pointerId) return
+  const {left,top,width,height}=press.rect
+  const px=(e.clientX-left)*button.offsetWidth/width
+  const py=(e.clientY-top)*button.offsetHeight/height
+  light.style.setProperty('--touch-x',px+'px')
+  light.style.setProperty('--touch-y',py+'px')
+  if (reduced.matches) return
+  const ratio=width/height
+  const dx=(e.clientX-press.x)*button.offsetWidth/width/ratio
+  const dy=(e.clientY-press.y)*button.offsetHeight/height
+  const len=Math.hypot(dx,dy)
+  if (!len && e.type==='pointerdown') return spring([pressedScale,pressedScale,0,0])
+  cancelAnimationFrame(animation)
+  const k=len/(len+5*button.offsetHeight*ratio)
+  const nx=dx/(len||1), ny=dy/(len||1)
+  const stretch=1+16/button.offsetHeight*k*Math.abs(Math.abs(nx)-Math.abs(ny))
+  const sx=Math.abs(nx)>Math.abs(ny)?stretch:1/stretch
+  apply([pressedScale*sx,pressedScale/sx,24*k*nx,24*k*ny])
+ }
+ function release(e) {
+  if (!press || (e.pointerId!==undefined && press.id!==e.pointerId)) return
+  press=null
+  button.classList.remove('tracking')
+  spring(identity)
+ }
+ button.addEventListener('pointerdown',e=>{
+  if (!e.isPrimary || e.button!==0 || button.classList.contains('busy')) return
+  press={id:e.pointerId,x:e.clientX,y:e.clientY,rect:button.getBoundingClientRect()}
+  button.classList.add('tracking')
+  update(e)
+ })
+ window.addEventListener('pointermove',update)
+ for(const name of ['pointerup','pointercancel','blur'])window.addEventListener(name,release)
 }
+connectGlassButton(el('send'),1.05)
+connectGlassButton(el('add'),1+20/el('add').offsetWidth)
+// A .glass toolbar item uses the default 20 pt TouchEffect size increase.
+connectGlassButton(el('close'),1+20/el('close').offsetWidth)
+
 const head=el('head')
 let drag
-head.onpointerdown=e=>{if(waiting)return;drag={pos:e.clientY,id:e.pointerId,offset:chat.classList.contains('edit')?(coarse.matches?443:181):415};head.setPointerCapture(e.pointerId)}
+head.onpointerdown=e=>{if(waiting)return;drag={pos:e.clientY,id:e.pointerId,offset:chat.classList.contains('edit')?(coarse.matches?385:100):407};head.setPointerCapture(e.pointerId)}
 head.onpointermove=e=>{
  if(!drag||drag.id!==e.pointerId)return
  const d=(e.clientY-drag.pos)/factor
  const y=d<0?-30*Math.tanh(-d/100):d
  panel.style.transition='none';panel.style.transform='translate3d(0,'+(drag.offset+y)+'px,0)'
- el('dimmer').style.opacity=.44*Math.max(.1,1-y/460)
+ el('dimmer').style.opacity=.5*Math.max(.1,1-y/460)
 }
 head.onpointerup=head.onpointercancel=e=>{
  if(!drag)return
  const drop=(e.clientY-drag.pos)/factor
  drag=null;panel.style.transition='';panel.style.transform='';el('dimmer').style.opacity=''
- if(drop>84&&e.type!=='pointercancel')closeSheet()
+ if(drop>=30&&e.type!=='pointercancel')closeSheet()
 }
 // On desktop the virtual keyboard supports pointer input alongside physical keys.
 let mode='alpha'

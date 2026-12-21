@@ -5,6 +5,89 @@
 	};
 	objectVersion = 56;
 	objects = {
+		AE14000000000000000007DA = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			name = "Standalone.swift";
+			path = "Standalone.swift";
+			sourceTree = "<group>";
+		};
+		AE1400000000000000001392 = {
+			isa = PBXBuildFile;
+			fileRef = AE14000000000000000007DA;
+		};
+		AE14000000000000000007DB = {
+			isa = PBXFileReference;
+			lastKnownFileType = "image.png";
+			name = "request.png";
+			path = "../art/request.png";
+			sourceTree = SOURCE_ROOT;
+		};
+		AE1400000000000000001393 = {
+			isa = PBXBuildFile;
+			fileRef = AE14000000000000000007DB;
+		};
+		AE14000000000000000007DC = {
+			isa = PBXFileReference;
+			lastKnownFileType = "image.png";
+			name = "shadow.png";
+			path = "../art/shadow.png";
+			sourceTree = SOURCE_ROOT;
+		};
+		AE1400000000000000001394 = {
+			isa = PBXBuildFile;
+			fileRef = AE14000000000000000007DC;
+		};
+		AE14000000000000000007DD = {
+			isa = PBXFileReference;
+			lastKnownFileType = "image.png";
+			name = "approve.png";
+			path = "../art/approve.png";
+			sourceTree = SOURCE_ROOT;
+		};
+		AE1400000000000000001395 = {
+			isa = PBXBuildFile;
+			fileRef = AE14000000000000000007DD;
+		};
+		AE14000000000000000007DE = {
+			isa = PBXFileReference;
+			lastKnownFileType = "image.png";
+			name = "progress.png";
+			path = "../art/progress.png";
+			sourceTree = SOURCE_ROOT;
+		};
+		AE1400000000000000001396 = {
+			isa = PBXBuildFile;
+			fileRef = AE14000000000000000007DE;
+		};
+		AE14000000000000000007DF = {
+			isa = PBXFileReference;
+			lastKnownFileType = "image.png";
+			name = "close.png";
+			path = "../art/close.png";
+			sourceTree = SOURCE_ROOT;
+		};
+		AE1400000000000000001397 = {
+			isa = PBXBuildFile;
+			fileRef = AE14000000000000000007DF;
+		};
+		AE14000000000000000007E0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "image.png";
+			name = "light.png";
+			path = "../art/light.png";
+			sourceTree = SOURCE_ROOT;
+		};
+		AE1400000000000000001398 = {
+			isa = PBXBuildFile;
+			fileRef = AE14000000000000000007E0;
+		};
+		AE1400000000000000004050 = {
+			isa = PBXGroup;
+			children = (AE14000000000000000007DB, AE14000000000000000007DC, AE14000000000000000007DD, AE14000000000000000007DE, AE14000000000000000007DF, AE14000000000000000007E0);
+			name = Artwork;
+			sourceTree = "<group>";
+		};
 		AE1400000000000000000064 = {
 			isa = PBXFileReference;
 			lastKnownFileType = "sourcecode.swift";
@@ -58,7 +141,7 @@
 		};
 		AE1400000000000000000003 = {
 			isa = PBXGroup;
-			children = (AE1400000000000000000064, AE1400000000000000000065, AE1400000000000000000066, AE1400000000000000000067);
+			children = (AE1400000000000000000064, AE1400000000000000000065, AE1400000000000000000066, AE1400000000000000000067, AE14000000000000000007DA);
 			path = JoinNotes;
 			sourceTree = "<group>";
 		};
@@ -70,18 +153,18 @@
 		};
 		AE1400000000000000000005 = {
 			isa = PBXGroup;
-			children = (AE1400000000000000000003, AE1400000000000000000004);
+			children = (AE1400000000000000000003, AE1400000000000000004050, AE1400000000000000000004);
 			sourceTree = "<group>";
 		};
 		AE1400000000000000000006 = {
 			isa = PBXSourcesBuildPhase;
-			files = (AE14000000000000000000C8, AE14000000000000000000C9, AE14000000000000000000CA, AE14000000000000000000CB);
+			files = (AE14000000000000000000C8, AE14000000000000000000C9, AE14000000000000000000CA, AE14000000000000000000CB, AE1400000000000000001392);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AE1400000000000000000007 = {
 			isa = PBXResourcesBuildPhase;
-			files = ();
+			files = (AE1400000000000000001393, AE1400000000000000001394, AE1400000000000000001395, AE1400000000000000001396, AE1400000000000000001397, AE1400000000000000001398);
 			buildActionMask = 2147483647;
 			runOnlyForDeploymentPostprocessing = 0;
 		};

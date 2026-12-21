@@ -1,12 +1,31 @@
 import SwiftUI
 import UIKit
+#if TELEGRAM_COMPONENTS
+import TelegramPresentationData
+#endif
+
+enum DayPalette {
+    #if TELEGRAM_COMPONENTS
+    static let accent = Color(uiColor: defaultPresentationTheme.list.itemAccentColor)
+    static let secondary = Color(uiColor: defaultPresentationTheme.list.itemSecondaryTextColor)
+    static let freeText = Color(uiColor: defaultPresentationTheme.list.freeTextColor)
+    static let grouped = Color(uiColor: defaultPresentationTheme.list.blocksBackgroundColor)
+    #else
+    // DefaultDayPresentationTheme.swift, Telegram-iOS 13.5
+    static let accent = Color(red: 0, green: 136.0 / 255, blue: 1)
+    static let secondary = Color(red: 142.0 / 255, green: 142.0 / 255, blue: 147.0 / 255)
+    static let freeText = Color(red: 109.0 / 255, green: 109.0 / 255, blue: 114.0 / 255)
+    static let grouped = Color(red: 239.0 / 255, green: 239.0 / 255, blue: 244.0 / 255)
+    #endif
+}
 
 @main
 struct JoinNotesApp: App {
     var body: some Scene {
         WindowGroup {
             Chat()
-                .tint(Color(red: 0.02, green: 0.52, blue: 1.0))
+                .tint(DayPalette.accent)
+                .preferredColorScheme(.light)
         }
     }
 }
@@ -82,7 +101,7 @@ private struct Chat: View {
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 0) {
                         Text("Lisa").font(.headline)
-                        Text("online").font(.caption).foregroundStyle(.blue)
+                        Text("online").font(.caption).foregroundStyle(DayPalette.accent)
                     }
                     .padding(.horizontal, 40).padding(.vertical, 5)
                     .glassEffect(.regular, in: Capsule())
@@ -92,7 +111,7 @@ private struct Chat: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                if request.phase != .ready {
+                if request.phase == .pending {
                     summary.padding(.horizontal, 12).padding(.vertical, 6)
                 }
             }
@@ -138,7 +157,7 @@ private struct Chat: View {
             VStack(spacing: 10) {
                 HStack(spacing: 9) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Telegram").font(.subheadline.weight(.semibold)).foregroundStyle(.blue)
+                        Text("Telegram").font(.subheadline.weight(.semibold)).foregroundStyle(DayPalette.accent)
                         Text("Golden Hour").font(.headline)
                         Text("Private Channel").font(.subheadline)
                         Text("248 subscribers").font(.footnote).foregroundStyle(.secondary)
@@ -147,11 +166,11 @@ private struct Chat: View {
                     Portrait(kind: .channel, size: 70)
                 }
                 .padding(11)
-                .background(.blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
-                .overlay(alignment: .leading) { Capsule().fill(.blue).frame(width: 3) }
+                .background(DayPalette.accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+                .overlay(alignment: .leading) { Capsule().fill(DayPalette.accent).frame(width: 3) }
                 Divider()
-                Text(request.phase == .ready ? "VIEW CHANNEL" : "VIEW REQUEST")
-                    .foregroundStyle(.blue).font(.subheadline.weight(.semibold))
+                Text(request.phase == .ready ? "REQUEST TO JOIN" : "VIEW REQUEST")
+                    .foregroundStyle(DayPalette.accent).font(.system(size: 14, weight: .semibold))
             }
             .padding(11)
             .frame(maxWidth: 330)
@@ -163,19 +182,18 @@ private struct Chat: View {
 
     private var summary: some View {
         HStack(spacing: 12) {
-            Image(systemName: request.phase == .pending ? "clock.fill" : "checkmark.circle.fill")
-                .font(.title2)
-            VStack(alignment: .leading) {
-                Text(request.phase == .pending ? "Request Sent" : "Request Reviewed")
-                    .font(.headline)
-                if request.phase == .pending {
-                    Text("Waiting for admin approval.").font(.footnote)
-                }
+            Image(systemName: "clock.fill")
+                .font(.system(size: 24))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Request to join sent").font(.system(size: 14, weight: .semibold))
+                Text("You will be added to the channel once its admins approve your request.")
+                    .font(.system(size: 14))
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
-            Button("Review") { review = true }.buttonStyle(.glass)
         }
-        .padding(14)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 28))
+        .foregroundStyle(.white)
+        .padding(.horizontal, 14).padding(.vertical, 10)
+        .background(.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 23))
     }
 }
